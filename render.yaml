@@ -1,0 +1,14 @@
+# Render Blueprint — deploys the MNIST app as a single free web service.
+# In the Render dashboard: New + -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: mnist-ml-app
+    runtime: python
+    plan: free
+    # Install the CPU-only PyTorch wheels first (the default PyPI torch pulls
+    # huge CUDA packages that won't fit Render's free build), then the rest.
+    buildCommand: "pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt"
+    startCommand: "bash start.sh"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
