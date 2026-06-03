@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual env
+.venv/
+venv/
+
+# Downloaded MNIST dataset (re-downloaded automatically by train.py)
+data/
