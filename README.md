@@ -3,6 +3,32 @@
 A local ML web app: draw a digit on a Streamlit canvas, a FastAPI backend runs a
 PyTorch CNN and returns the predicted digit.
 
+## 🚀 Quick Start
+
+The trained model (`mnist_cnn.pt`, 99.66% test accuracy) is included, so no
+training is needed — just install and run.
+
+```bash
+git clone https://github.com/yuan6862/mnist-ml-app
+cd mnist-ml-app
+pip install -r requirements.txt
+```
+
+Open two terminals:
+
+```bash
+# Terminal 1 — backend
+uvicorn backend:app --port 8000
+
+# Terminal 2 — frontend
+streamlit run frontend.py
+```
+
+Then open **http://localhost:8501**, draw a digit (0–9), and click **Predict**.
+(On Linux/WSL you can instead run `bash run.sh` to start both at once.)
+
+Full details below.
+
 ```
 mnist-ml-app/
 ├── model_def.py     # CNN architecture (shared by training + backend)
